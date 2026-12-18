@@ -8,6 +8,15 @@ Chosen by best-of-5 with distinct strategies plus a local judge
 filter and a swap-order duel between the top two: the border-crossing
 comparison is the surprise twist, and it avoids the stock fridge-joke
 moves (sad light, snack raid, diet vow).
+
+Strategy notes (why this line survived the filter):
+- Setup is instantly visual: midnight, fridge door, cold light.
+- Twist reframes leftovers as travellers at a checkpoint, so the
+  humour comes from the comparison rather than a punchline grafted on.
+- Two concrete props carry it: pickles (legitimate, sealed, dated)
+  versus mystery soup (no label, no alibi). That contrast is the joke.
+- Length sits well inside the 280-character cap, leaving the line
+  punchy instead of padded, and it is exactly one sentence.
 """
 
 import os
@@ -22,7 +31,12 @@ LINE = (
 def main() -> None:
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+    target = out_dir / "entry.txt"
+    # Write via a temp file in the same directory, then rename, so a
+    # reader never sees a half-written entry if the run is interrupted.
+    tmp = target.with_suffix(".txt.tmp")
+    tmp.write_text(LINE, encoding="utf-8")
+    tmp.replace(target)
 
 
 if __name__ == "__main__":
